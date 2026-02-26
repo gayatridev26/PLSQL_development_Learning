@@ -1,0 +1,55 @@
+-- Package Specification
+CREATE OR REPLACE PACKAGE student_pkg AS
+    -- Procedure to fetch student details
+    PROCEDURE fetch_student_details;
+
+    -- Procedure to determine pass or fail
+    PROCEDURE determine_pass_fail;
+
+    -- Procedure to assign streams based on percentage
+    PROCEDURE assign_streams;
+END student_pkg;
+/
+
+-- Package Body
+CREATE OR REPLACE PACKAGE BODY student_pkg AS
+
+    -- Procedure to fetch student details
+    PROCEDURE fetch_student_details IS
+    BEGIN
+        -- Example: Fetching student details from a table
+        FOR rec IN (SELECT * FROM students) LOOP
+            DBMS_OUTPUT.PUT_LINE('ID: ' || rec.student_id || ', Name: ' || rec.student_name || ', Percentage: ' || rec.percentage);
+        END LOOP;
+    END fetch_student_details;
+
+    -- Procedure to determine pass or fail
+    PROCEDURE determine_pass_fail IS
+    BEGIN
+        -- Example: Determining pass/fail based on percentage
+        FOR rec IN (SELECT student_id, student_name, percentage FROM students) LOOP
+            IF rec.percentage >= 40 THEN
+                DBMS_OUTPUT.PUT_LINE('Student ' || rec.student_name || ' has Passed.');
+            ELSE
+                DBMS_OUTPUT.PUT_LINE('Student ' || rec.student_name || ' has Failed.');
+            END IF;
+        END LOOP;
+    END determine_pass_fail;
+
+    -- Procedure to assign streams based on percentage
+    PROCEDURE assign_streams IS
+    BEGIN
+        -- Example: Assigning streams based on percentage
+        FOR rec IN (SELECT student_id, student_name, percentage FROM students) LOOP
+            IF rec.percentage > 80 THEN
+                DBMS_OUTPUT.PUT_LINE('Student ' || rec.student_name || ' is assigned to Science.');
+            ELSIF rec.percentage > 70 THEN
+                DBMS_OUTPUT.PUT_LINE('Student ' || rec.student_name || ' is assigned to Commerce.');
+            ELSE
+                DBMS_OUTPUT.PUT_LINE('Student ' || rec.student_name || ' is assigned to Arts.');
+            END IF;
+        END LOOP;
+    END assign_streams;
+
+END student_pkg;
+/
